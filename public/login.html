@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Login - Warung Hanimur</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600">
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        body {
+            font-family: 'Open Sans', Helvetica, Arial, sans-serif;
+            background: #f4f7f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 450px;
+        }
+        .login-title {
+            font-weight: 700;
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+        .form-group {
+            margin-bottom: 22px;
+        }
+        .form-group label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .form-control {
+            height: 46px;
+            border-radius: 6px;
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ced4da;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+        .form-control:focus {
+            box-shadow: none;
+            border-color: #1e4d2b;
+            outline: none;
+        }
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+        .password-wrapper .form-control {
+            padding-right: 45px; 
+        }
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #6c757d;
+            z-index: 10;
+            font-size: 20px;
+            transition: color 0.2s;
+        }
+        .toggle-password:hover {
+            color: #1e4d2b;
+        }
+        .btn-login {
+            background-color: #1e4d2b;
+            border: none;
+            color: #ffffff;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 6px;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .btn-login:hover {
+            background-color: #163820;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(30, 77, 43, 0.3);
+        }
+        .footer-text {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #6c757d;
+        }
+        .alert-custom {
+            display: none;
+            margin-bottom: 20px;
+            font-size: 14px;
+            border-radius: 6px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h3 class="login-title">ADMIN LOGIN</h3>
+        
+        <div id="loginAlert" class="alert alert-danger alert-custom" role="alert"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" class="form-control" placeholder="Masukkan username" required autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" class="form-control" placeholder="Masukkan password" required autocomplete="current-password">
+                    <i id="eyeIcon" class="fa fa-eye-slash toggle-password"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-login">Masuk Sekarang</button>
+        </form>
+
+        <div class="footer-text">
+            <p class="mb-1" style="color: #1e4d2b; font-weight: 600;">Hubungi Admin MIU jika belum memiliki akun</p>
+            <p>&copy; 2026 Warung Hanimur. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script src="/js/jquery-1.11.3.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            
+            // LOGIKA PASANG MATA PASSWORD
+            $('#eyeIcon').click(function() {
+                const passwordField = $('#password');
+                const currentType = passwordField.attr('type');
+
+                if (currentType === 'password') {
+                    passwordField.attr('type', 'text');
+                    $(this).removeClass('fa-eye-slash').addClass('fa-eye');
+                } else {
+                    passwordField.attr('type', 'password');
+                    $(this).removeClass('fa-eye').addClass('fa-eye-slash');
+                }
+            });
+
+            // LOGIKA SUBMIT LOGIN
+            $('#loginForm').submit(async function(e) {
+                e.preventDefault();
+                
+                const alertBox = $('#loginAlert');
+                alertBox.fadeOut().removeClass('alert-danger alert-success');
+
+                const username = $('#username').val();
+                const password = $('#password').val();
+
+                try {
+                    const response = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username, password })
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        // AMAN: Simpan kunci session data agar lolos dari validasi keamanan dashboard.html
+                        localStorage.setItem('isLoggedIn', 'true');
+                        localStorage.setItem('userRole', result.user?.role || 'ADMIN');
+
+                        alertBox.addClass('alert-success').text('Login berhasil! Mengalihkan...').fadeIn();
+                        setTimeout(() => {
+                            window.location.href = 'dashboard.html';
+                        }, 1000);
+                    } else {
+                        alertBox.addClass('alert-danger').text(result.message || 'Username atau password salah!').fadeIn();
+                    }
+                } catch (error) {
+                    alertBox.addClass('alert-danger').text('Gagal terhubung ke server backend Next.js!').fadeIn();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

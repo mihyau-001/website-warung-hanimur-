@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Warung Hanimur</title>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600">
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/font-awesome-4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/slick/slick.css">
+    <link rel="stylesheet" href="/slick/slick-theme.css">
+    <link rel="stylesheet" href="/css/datepicker.css">
+    <link rel="stylesheet" href="/css/tooplate-style.css">
+
+    <style>
+        /* ==========================================================================
+           KONFIGURASI WARNA HIJAU TUA UNTUK TEMPLATE WARUNG HANIMUR
+           ========================================================================== */
+        
+        /* 1. Mengubah Warna Latar Belakang Banner Utama */
+        .tm-section-2 {
+            background-color: #1e4d2b !important;
+        }
+
+        /* 2. Mengubah Warna Segitiga / Panah Down Arrow Merah di Bawah Banner */
+        .tm-section-down-arrow polygon {
+            fill: #1e4d2b !important;
+        }
+
+        /* 3. Mengubah Warna Teks Judul Utama dan Ikon Utama */
+        .tm-color-primary, 
+        .tm-article-title-1,
+        .tm-main-content .fa.tm-color-primary {
+            color: #1e4d2b !important;
+        }
+
+        /* 4. Mengubah Warna Tombol Kategori Saat Hover & Aktif */
+        .tm-menu-tabs .btn-kategori:hover {
+            background-color: #1e4d2b;
+            border-color: #1e4d2b;
+            color: white;
+        }
+        .tm-menu-tabs .btn-kategori.active {
+            background-color: #1e4d2b !important;
+            border-color: #1e4d2b !important;
+            color: white !important;
+            box-shadow: 0 4px 10px rgba(30, 77, 43, 0.3);
+        }
+
+        /* 5. Mengubah Warna Teks Harga Menu Makanan */
+        .tm-menu-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e4d2b !important;
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* ==========================================================================
+           GAYA LAYOUT DAN STRUKTUR ELEMEN CARD (TANPA GAMBAR)
+           ========================================================================== */
+        
+        /* FIKS LAYER: Menaikkan prioritas komponen tab agar berada di atas SVG transparan */
+        .tm-menu-tabs {
+            margin-top: 20px;
+            margin-bottom: 35px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            position: relative !important;
+            z-index: 9999 !important;
+        }
+        .tm-menu-tabs .btn-kategori {
+            background-color: #f8f9fa;
+            border: 2px solid #dee2e6;
+            color: #495057;
+            border-radius: 25px;
+            padding: 10px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .tm-menu-item-wrapper {
+            transition: all 0.3s ease;
+        }
+        .tm-menu-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: calc(100% - 30px);
+            border: 1px solid #eaeaea;
+        }
+        .tm-menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .tm-menu-details {
+            padding: 25px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .tm-menu-card p {
+            flex-grow: 1;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .tm-order-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        .btn-order {
+            flex: 1;
+            padding: 10px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 6px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            text-decoration: none !important;
+        }
+        .btn-pickup {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+        }
+        .btn-pickup:hover {
+            background-color: #5a6268;
+            color: white;
+        }
+        .btn-delivery {
+            background-color: #28a745;
+            color: white;
+            border: none;
+        }
+        .btn-delivery:hover {
+            background-color: #218838;
+            color: white;
+        }
+        .tm-carousel-item {
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        /* FIKS CONTAINER LAYER: Memastikan kontainer menu berada di atas komponen arrow */
+        .tm-section-pad {
+            position: relative !important;
+            z-index: 999 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="tm-main-content" id="top">
+        <div class="tm-top-bar-bg"></div>
+        <div class="tm-top-bar" id="tm-top-bar">
+            <div class="container">
+                <div class="row">
+                    <nav class="navbar navbar-expand-lg narbar-light">
+                        <a class="navbar-brand mr-auto" href="#">
+                            <img src="/img/logo.png" alt="Site logo">
+                            Warung Hanimur
+                        </a>
+                        <button type="button" id="nav-toggle" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div id="mainNav" class="collapse navbar-collapse tm-bg-white">
+                            <ul class="navbar-nav ml-auto">
+                              <li class="nav-item">
+                                <a class="nav-link" href="#tm-section-4">Daftar Menu</a>
+                              </li>
+                              <li class="nav-item">
+                                <a class="nav-link" href="#tm-section-6">Contact Us</a>
+                              </li>
+                            </ul>
+                        </div>                                                
+                    </nav>            
+                </div>
+            </div>
+        </div>
+        
+        <div class="tm-section-2">
+            <div class="container">
+                <div class="row">
+                    <div class="col text-center">
+                        <h2 class="tm-section-title">Kami menyediakan masakan khas rumahan yang biasa disediakan oleh khalayak ramai....</h2>
+                        <p class="tm-color-white tm-section-subtitle">Lanjut ke halaman berikutnya</p>
+                        <a href="#tm-section-4" class="tm-color-white tm-btn-white-bordered">Selamat menikmati dan mencari masakan sesuai keinginan anda</a>
+                    </div>                
+                </div>
+            </div>        
+        </div>
+        
+        <div class="tm-section tm-position-relative">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none" class="tm-section-down-arrow">
+                <polygon fill="#1e4d2b" points="0,0  100,0  50,60"></polygon>                   
+            </svg> 
+            <div class="container tm-pt-5 tm-pb-4">
+                <div class="row text-center">
+                    <article class="col-sm-12 col-md-4 col-lg-4 col-xl-4 tm-article">                            
+                        <i class="fa tm-fa-6x fa-phone tm-color-primary tm-margin-b-20"></i>
+                        <h3 class="tm-color-primary tm-article-title-1">Contact Person</h3>
+                        <p>Jika ingin bertanya terlebih dahulu bisa menghubungi admin melalui nomor WhatsApp : 08993030562</p>
+                    </article>
+                    <article class="col-sm-12 col-md-4 col-lg-4 col-xl-4 tm-article">                            
+                        <i class="fa tm-fa-6x fa-map-marker tm-color-primary tm-margin-b-20"></i>
+                        <h3 class="tm-color-primary tm-article-title-1">Alamat Warung Hanimur</h3>
+                        <p>Warung Hanimur beralamat di Jalan Pangeran Antasari, Nomor 122, Kelurahan Tanjung Baru, Kecamatan Kedamaian, Kode POS 35133</p>
+                    </article>
+                    <article class="col-sm-12 col-md-4 col-lg-4 col-xl-4 tm-article">                           
+                        <i class="fa tm-fa-6x fa-star tm-color-primary tm-margin-b-20"></i>
+                        <h3 class="tm-color-primary tm-article-title-1">Menu Favorit yang tersedia</h3>
+                        <p>Tempe Goreng, Bakwan Jagung, Pindang Patin, dan masakan lezat rumahan lainnya.</p>
+                    </article>
+                </div>        
+            </div>
+        </div>
+        
+        <div class="tm-section tm-section-pad tm-bg-gray" id="tm-section-4">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-12 text-center mb-4">
+                        <h2 class="tm-color-primary tm-section-title">Pilihan Menu Warung Hanimur</h2>
+                        <p class="tm-section-subtitle">Pilih kategori masakan atau produk yang ingin Anda cari</p>
+                        
+                        <div class="tm-menu-tabs">
+                            <button type="button" class="btn-kategori active" data-category="all">Semua Menu</button>
+                            <button type="button" class="btn-kategori" data-category="makanan">Makanan</button>
+                            <button type="button" class="btn-kategori" data-category="minuman">Minuman</button>
+                            <button type="button" class="btn-kategori" data-category="produk">Produk</button>
+                            <button type="button" class="btn-kategori" data-category="paket">Paket Hemat</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" id="tm-menu-grid">
+                    
+                    <div class="col-sm-12 col-md-6 col-lg-4 tm-menu-item-wrapper" data-category="makanan">
+                        <div class="tm-menu-card">
+                            <div class="tm-menu-details">
+                                <h3 class="text-uppercase tm-article-title-2" style="font-size:16px;">Pindang Patin Khas</h3>
+                                <p class="text-muted">Masakan pindang ikan patin segar dengan kuah asam pedas yang menggugah selera.</p>
+                                <span class="tm-menu-price">Rp 25.000</span>
+                                <div class="tm-order-buttons">
+                                    <a href="https://wa.me/628993030562?text=Halo%20Warung%20Hanimur,%20saya%20mau%20pesan%20*Pindang%20Patin%20Khas*%20sebanyak%20*%20...%20(isi%20jumlah%20porsi)%20...%20*%20porsi%20ya.%20Rencananya%20mau%20saya%20ambil%20sendiri%20(Pick%20Up).%20Kira-kira%20bisa%20disiapkan%20untuk%20jam%20berapa%20ya%20kak?" target="_blank" class="btn-order btn-pickup"><i class="fa fa-shopping-bag"></i> Pick Up</a>
+                                    <a href="https://wa.me/628993030562?text=Permisi%20kak,%20saya%20mau%20order%20*Pindang%20Patin%20Khas*%20sebanyak%20*%20...%20(isi%20jumlah%20porsi)%20...%20*%20porsi%20dan%20tolong%20diantar%20ke%20rumah%20(Delivery)%20ya.%20Untuk%20ongkir%20dan%20format%20alamat%20lengkapnya%20harus%20isi%20apa%20saja%20kak?" target="_blank" class="btn-order btn-delivery"><i class="fa fa-motorcycle"></i> Delivery</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-sm-12 col-md-6 col-lg-4 tm-menu-item-wrapper" data-category="makanan">
+                        <div class="tm-menu-card">
+                            <div class="tm-menu-details">
+                                <h3 class="text-uppercase tm-article-title-2" style="font-size:16px;">Bakwan Jagung</h3>
+                                <p class="text-muted">Bakwan jagung manis renyah khas rumahan, digoreng dadakan selalu hangat.</p>
+                                <span class="tm-menu-price">Rp 2.500</span>
+                                <div class="tm-order-buttons">
+                                    <a href="https://wa.me/628993030562?text=Halo%20Warung%20Hanimur,%20saya%20mau%20pesan%20*Bakwan%20Jagung%20(Porsi)*%20sebanyak%20*%20...%20(isi%20jumlah%20porsi)%20...%20*%20porsi%20ya.%20Rencananya%20mau%20saya%20ambil%20sendiri%20(Pick%20Up).%20Kira-kira%20bisa%20disiapkan%20untuk%20jam%20berapa%20ya%20kak?" target="_blank" class="btn-order btn-pickup"><i class="fa fa-shopping-bag"></i> Pick Up</a>
+                                    <a href="https://wa.me/628993030562?text=Permisi%20kak,%20saya%20mau%20order%20*Bakwan%20Jagung%20(Porsi)*%20sebanyak%20*%20...%20(isi%20jumlah%20porsi)%20...%20*%20porsi%20dan%20tolong%20diantar%20ke%20rumah%20(Delivery)%20ya.%20Untuk%20ongkir%20dan%20format%20alamat%20lengkapnya%20harus%20isi%20apa%20saja%20kak?" target="_blank" class="btn-order btn-delivery"><i class="fa fa-motorcycle"></i> Delivery</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-6 col-lg-4 tm-menu-item-wrapper" data-category="minuman">
+                        <div class="tm-menu-card">
+                            <div class="tm-menu-details">
+                                <h3 class="text-uppercase tm-article-title-2" style="font-size:16px;">Es Teh Manis Jumbo</h3>
+                                <p class="text-muted">Minuman es teh manis segar pelepas dahaga berukuran besar.</p>
+                                <span class="tm-menu-price">Rp 5.000</span>
+                                <div class="tm-order-buttons">
+                                    <a href="https://wa.me/628993030562?text=Halo%20Warung%20Hanimur,%20saya%20mau%20pesan%20*Es%20Teh%20Manis%20Jumbo*%20sebanyak%20*%20...%20(isi%20jumlah%20porsi)%20...%20*%20gelas%20ya.%20Rencananya%20mau%20saya%20ambil%20sendiri%20(Pick%20Up).%20Kira-kira%20bisa%20disiapkan%20untuk%20jam%20berapa%20ya%20kak?" target="_blank" class="btn-order btn-pickup"><i class="fa fa-shopping-bag"></i> Pick Up</a>
+                                    <a href="https://wa.me/628993030562?text=Permisi%20kak,%20saya%20mau%20order%20*Es%20Teh%20Manis%20Jumbo*%20sebanyak%20*%20...%20(isi%20jumlah%20porsi)%20...%20*%20gelas%20dan%20tolong%20diantar%20ke%20rumah%20(Delivery)%20ya.%20Untuk%20ongkir%20dan%20format%20alamat%20lengkapnya%20harus%20isi%20apa%20saja%20kak?" target="_blank" class="btn-order btn-delivery"><i class="fa fa-motorcycle"></i> Delivery</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-sm-12 col-md-6 col-lg-4 tm-menu-item-wrapper" data-category="minuman">
+                        <div class="tm-menu-card">
+                            <div class="tm-menu-details">
+                                <h3 class="text-uppercase tm-article-title-2" style="font-size:16px;">Es Jeruk Peras Asli</h3>
+                                <p class="text-muted">Dibuat dari perasan jeruk asli murni tanpa pemanis buatan.</p>
+                                <span class="tm-menu-price">Rp 5.000</span>
+                                <div class="tm-order-buttons">
+                                    <a href="https://wa.me/628993030562?text=Halo%20Warung%20Hanimur,%20saya%20mau%20pesan%20*Es%20Jeruk%20Peras%20Asli*%20sebanyak%20*%20...%20(isi%20jumlah%20porsi)%20...%20*%20gelas%20ya.%20Rencananya%20mau%20saya%20ambil%20sendiri%20(Pick%20Up).%20Kira-kira%20bisa%20disiapkan%20untuk%20jam%20berapa%20ya%20kak?" target="_blank" class="btn-order btn-pickup"><i class="fa fa-shopping-bag"></i> Pick Up</a>
+                                    <a href="https://wa.me/628993030562?text=Permisi%20kak,%20saya%20mau%20order%20*Es%20Jeruk%20Peras%20Asli*%20sebanyak%20*%20...%20(isi%20jumlah%20porsi)%20...%20*%20gelas%20dan%20tolong%20diantar%20ke%20rumah%20(Delivery)%20ya.%20Untuk%20ongkir%20dan%20format%20alamat%20lengkapnya%20harus%20isi%20apa%20saja%20kak?" target="_blank" class="btn-order btn-delivery"><i class="fa fa-motorcycle"></i> Delivery</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-6 col-lg-4 tm-menu-item-wrapper" data-category="produk">
+                        <div class="tm-menu-card">
+                            <div class="tm-menu-details">
+                                <h3 class="text-uppercase tm-article-title-2" style="font-size:16px;">Kopi Bubuk Lampung Cap Mobil</h3>
+                                <p class="text-muted">Kopi bubuk khas robusta asli Lampung kemasan eksklusif 250 gram.</p>
+                                <span class="tm-menu-price">Rp 35.000</span>
+                                <div class="tm-order-buttons">
+                                    <a href="https://wa.me/628993030562?text=Halo%20Warung%20Hanimur,%20saya%20mau%20pesan%20*Kopi%20Bubuk%20Lampung%20Cap%20Hardtop*%20sebanyak%20*%20...%20(isi%20jumlah%20porsi)%20...%20*%20bungkus%20ya.%20Rencananya%20mau%20saya%20ambil%20sendiri%20(Pick%20Up).%20Kira-kira%20bisa%20disiapkan%20untuk%20jam%20berapa%20ya%20kak?" target="_blank" class="btn-order btn-pickup"><i class="fa fa-shopping-bag"></i> Pick Up</a>
+                                    <a href="https://wa.me/628993030562?text=Permisi%20kak,%20saya%20mau%20order%20*Kopi%20Bubuk%20Lampung%20Cap%20Hardtop*%20sebanyak%20*%20...%20(isi%20jumlah%20porsi)%20...%20*%20bungkus%20dan%20tolong%20diantar%20ke%20rumah%20(Delivery)%20ya.%20Untuk%20ongkir%20dan%20format%20alamat%20lengkapnya%20harus%20isi%20apa%20saja%20kak?" target="_blank" class="btn-order btn-delivery"><i class="fa fa-motorcycle"></i> Delivery</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-6 col-lg-4 tm-menu-item-wrapper" data-category="paket">
+                        <div class="tm-menu-card">
+                            <div class="tm-menu-details">
+                                <h3 class="text-uppercase tm-article-title-2" style="font-size:16px;">Paket Pindang Lengkap</h3>
+                                <p class="text-muted">Paket ekonomis: 1 Porsi Nasi Putih + Pindang Patin + Es Teh Manis.</p>
+                                <span class="tm-menu-price">Rp 32.000</span>
+                                <div class="tm-order-buttons">
+                                    <a href="https://wa.me/628993030562?text=Halo%20Warung%20Hanimur,%20saya%20mau%20pesan%20*Paket%20Pindang%20Lengkap*%20sebanyak%20*%20...%20(isi%20jumlah%20porsi)%20...%20*%20paket%20ya.%20Rencananya%20mau%20saya%20ambil%20sendiri%20(Pick%20Up).%20Kira-kira%20bisa%20disiapkan%20untuk%20jam%20berapa%20ya%20kak?" target="_blank" class="btn-order btn-pickup"><i class="fa fa-shopping-bag"></i> Pick Up</a>
+                                    <a href="https://wa.me/628993030562?text=Permisi%20kak,%20saya%20mau%20order%20*Paket%20Pindang%20Lengkap*%20sebanyak%20*%20...%20(isi%20jumlah%20porsi)%20...%20*%20paket%20dan%20tolong%20diantar%20ke%20rumah%20(Delivery)%20ya.%20Untuk%20ongkir%20dan%20format%20alamat%20lengkapnya%20harus%20isi%20apa%20saja%20kak?" target="_blank" class="btn-order btn-delivery"><i class="fa fa-motorcycle"></i> Delivery</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="tm-section tm-section-pad tm-bg-white">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div class="tm-article-carousel">                                                                                                                                                                                                                                                                                                
+                            <article class="tm-bg-white mr-2 tm-carousel-item">
+                                <div class="tm-article-pad">
+                                    <header><h3 class="text-uppercase tm-article-title-2">Take Away</h3></header>
+                                    <p>Kami menyediakan menu yaitu pesan terlebih dahulu dengan catatan pelanggan sudah di tempat dan kemudian pesanan di bawa pulang</p>
+                                </div>                                
+                            </article>                    
+                            <article class="tm-bg-white mr-2 tm-carousel-item">
+                                <div class="tm-article-pad">
+                                    <header><h3 class="text-uppercase tm-article-title-2">Delivery</h3></header>
+                                    <p>Kami menyediakan yaitu Delivery untuk pemesanan darimana saja dan diantarkan ke rumah pelanggan oleh karyawan kami... </p>
+                                    <p class="mt-2 text-success" style="font-weight:600;"><i class="fa fa-whatsapp"></i> Hubungi : 08993030562</p>
+                                </div>                                
+                            </article>
+                            <article class="tm-bg-white mr-2 tm-carousel-item">
+                                <div class="tm-article-pad">
+                                    <header><h3 class="text-uppercase tm-article-title-2">Pick Up</h3></header>
+                                    <p>Pesan dahulu melalui kontak admin, kemudian silakan ambil langsung di lokasi Warung Hanimur tanpa mengantre.</p>
+                                </div>                                
+                            </article>
+                        </div>    
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tm-section tm-section-pad tm-bg-img tm-position-relative" id="tm-section-6">
+            <div class="container ie-h-align-center-fix">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 col-xl-7">
+                        <div id="google-map"></div>        
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 col-xl-5 mt-3 mt-md-0">
+                        <div class="tm-bg-white tm-p-4">
+                            <form action="index.html" method="post" class="contact-form">
+                                <div class="form-group">
+                                    <input type="text" id="contact_name" name="contact_name" class="form-control" placeholder="Name" required/>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" id="contact_email" name="contact_email" class="form-control" placeholder="Email" required/>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" id="contact_subject" name="contact_subject" class="form-control" placeholder="Subject" required/>
+                                </div>
+                                <div class="form-group">
+                                    <textarea id="contact_message" name="contact_message" class="form-control" rows="9" placeholder="Message" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary tm-btn-primary">Kirim Pesan Sekarang</button>
+                            </form>
+                        </div>                                            
+                    </div>
+                </div>        
+            </div>
+        </div>
+        
+        <footer class="tm-bg-dark-blue">
+            <div class="container">
+                <div class="row">
+                    <p class="col-sm-12 text-center tm-font-light tm-color-white p-4 tm-margin-b-0">
+                    Copyright &copy; <span class="tm-current-year">2026</span> Warung Hanimur
+                    - Design: <a rel="nofollow" href="#" class="tm-color-primary tm-font-normal">MIU</a></p>        
+                </div>
+            </div>                
+        </footer>
+    </div>
+    
+    <script src="/js/jquery-1.11.3.min.js"></script>
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/datepicker.min.js"></script>
+    <script src="/js/jquery.singlePageNav.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+
+    <script>
+        /* Google map
+        ------------------------------------------------*/
+        var map = '';
+        var center;
+
+        function initialize() {
+            var mapOptions = {
+                zoom: 16,
+                center: new google.maps.LatLng(-5.4045559, 105.2794157),
+                scrollwheel: false
+            };
+
+            map = new google.maps.Map(document.getElementById('google-map'), mapOptions);
+
+            var marker = new google.maps.Marker({
+                position: new google.maps.LatLng(-5.4045559, 105.2794157),
+                map: map,
+                title: 'Warung Hanimur'
+            });
+
+            var infowindow = new google.maps.InfoWindow({
+                content: '<strong>Warung Hanimur</strong><br>Jl. Pangeran Antasari No.122<br>Tanjung Baru, Kedamaian<br>Bandar Lampung 35133'
+            });
+
+            marker.addListener('click', function() {
+                infowindow.open(map, marker);
+            });
+
+            google.maps.event.addDomListener(map, 'idle', function() {
+              calculateCenter();
+            });
+
+            google.maps.event.addDomListener(window, 'resize', function() {
+              map.setCenter(center);
+            });
+        }
+
+        function calculateCenter() {
+            center = map.getCenter();
+        }
+
+        function loadGoogleMap(){
+            var script = document.createElement('script');
+            script.type = 'text/javascript';
+            script.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyDVWt4rJfibfsEDvcuaChUaZRS5NXey1Cs&v=3.exp&sensor=false&' + 'callback=initialize';
+            document.body.appendChild(script);
+        } 
+
+        function setCarousel() {
+            if ($('.tm-article-carousel').hasClass('slick-initialized')) {
+                $('.tm-article-carousel').slick('destroy');
+            } 
+
+            if($(window).width() < 438){
+                $('.tm-article-carousel').slick({
+                    infinite: false,
+                    dots: true,
+                    slidesToShow: 1,
+                    slidesToScroll: 1
+                });
+            }
+            else if($(window).width() < 992) {
+               $('.tm-article-carousel').slick({
+                    infinite: false,
+                    dots: true,
+                    slidesToShow: 2,
+                    slidesToScroll: 1
+                });   
+            }
+            else {
+               $('.tm-article-carousel').slick({
+                    infinite: false,
+                    dots: true,
+                    slidesToShow: 3,
+                    slidesToScroll: 1
+                });   
+            }
+        }
+
+        function setPageNav(){
+            if($(window).width() > 991) {
+                $('#tm-top-bar').singlePageNav({
+                    currentClass:'active',
+                    offset: 79
+                });   
+            }
+            else {
+                $('#tm-top-bar').singlePageNav({
+                    currentClass:'active',
+                    offset: 65
+                });   
+            }
+        }
+   
+        $(document).ready(function(){
+            loadGoogleMap();  
+            setCarousel();
+            setPageNav();
+
+            $(window).resize(function() {
+              setCarousel();
+              setPageNav();
+            });
+
+            $('.nav-link').click(function(){
+                $('#mainNav').removeClass('show');
+            });
+
+            // FIKS UTAMA: Skrip saringan Vanilla JS murni. Mampu menyaring data statis HTML sekaligus data looping dinamis database Next.js Anda secara real-time!
+            var buttons = document.querySelectorAll('.tm-menu-tabs .btn-kategori');
+
+            buttons.forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    buttons.forEach(function(b) { b.classList.remove('active'); });
+                    this.classList.add('active');
+
+                    var targetKategori = this.getAttribute('data-category').toLowerCase();
+                    var allMenuCards = document.querySelectorAll('#tm-menu-grid > div');
+
+                    allMenuCards.forEach(function(cardCol) {
+                        // Membaca label category statis wrapper
+                        var cardCategory = cardCol.getAttribute('data-category');
+                        
+                        // Membaca text badge dinamis bawaan database MySQL (jika ada)
+                        var badgeElement = cardCol.querySelector('.badge');
+                        var badgeText = badgeElement ? badgeElement.innerText.toLowerCase() : '';
+
+                        var finalCategory = cardCategory ? cardCategory.toLowerCase() : badgeText;
+
+                        if (targetKategori === 'all' || finalCategory.includes(targetKategori) || targetKategori.includes(finalCategory)) {
+                            cardCol.style.setProperty('display', 'block', 'important');
+                            cardCol.style.opacity = '1';
+                        } else {
+                            cardCol.style.setProperty('display', 'none', 'important');
+                        }
+                    });
+                });
+            });
+
+            $('.tm-current-year').text(new Date().getFullYear());                                                                         
+        });
+    </script>             
+</body>
+</html>
