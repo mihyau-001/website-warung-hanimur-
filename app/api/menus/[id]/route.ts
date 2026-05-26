@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 
-// FIKS IMPORT: Menembak langsung ke folder lib menggunakan path relatif mundur 3 tingkat
-// @ts-ignore - Mengabaikan cek strict TS karena file library berupa berkas .js murni
-import { prisma } from '../../../../lib/prisma'; 
+// FIKS IMPORT: Jalur relatif mundur 4 tingkat ke folder lib setelah folder [id] dipindahkan ke dalam api/menus
+// @ts-ignore
+import { prisma } from '../../../../lib/prisma';
 
 // ==========================================
 // 1. FUNGSI PUT (UNTUK UPDATE DATA MENU)
@@ -18,12 +18,15 @@ export async function PUT(
     }
 
     const menuId = parseInt(params.id);
+    if (isNaN(menuId)) {
+      return NextResponse.json({ message: "ID Menu tidak valid!" }, { status: 400 });
+    }
+
     const body = await request.json();
     const { name, description, price, category } = body;
 
-    // Menggunakan objek prisma bawaan dari instance eksternal Anda
-    // Menggunakan akses braket ['Menu'] atau ['menu'] agar kebal dari validasi strict skema tipe data
-    const targetModel = prisma.Menu || prisma.menu || (prisma as any).Menu || (prisma as any).menu;
+    // Menggunakan akses braket adaptif agar kebal dari validasi strict skema tipe data Prisma
+    const targetModel = prisma.Menu || prisma.menu || (prisma as any).Menu || (prisma as any).menu || (prisma as any).menus;
 
     const updatedMenu = await targetModel.update({
       where: { 
@@ -32,15 +35,15 @@ export async function PUT(
       data: {
         name,
         description,
-        price: parseInt(price),
+        price: Number(price), // Menggunakan Number agar kebal jika input berupa float/decimal
         category
       }
     });
 
     return NextResponse.json(updatedMenu, { status: 200 });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Gagal mengupdate menu:", error);
-    return NextResponse.json({ message: "Gagal memperbarui database" }, { status: 500 });
+    return NextResponse.json({ message: "Gagal memperbarui database", error: error.message }, { status: 500 });
   }
 }
 
@@ -58,7 +61,11 @@ export async function DELETE(
     }
 
     const menuId = parseInt(params.id);
-    const targetModel = prisma.Menu || prisma.menu || (prisma as any).Menu || (prisma as any).menu;
+    if (isNaN(menuId)) {
+      return NextResponse.json({ message: "ID Menu tidak valid!" }, { status: 400 });
+    }
+
+    const targetModel = prisma.Menu || prisma.menu || (prisma as any).Menu || (prisma as any).menu || (prisma as any).menus;
     
     await targetModel.delete({
       where: { 
@@ -67,8 +74,8 @@ export async function DELETE(
     });
 
     return NextResponse.json({ message: "Menu berhasil dihapus" }, { status: 200 });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Gagal menghapus menu:", error);
-    return NextResponse.json({ message: "Gagal menghapus dari database" }, { status: 500 });
+    return NextResponse.json({ message: "Gagal menghapus dari database", error: error.message }, { status: 500 });
   }
 }

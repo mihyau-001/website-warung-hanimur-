@@ -134,7 +134,7 @@
                 </div>
             </div>
 
-            <button type="submit" class="btn btn-login">Masuk Sekarang</button>
+            <button type="submit" id="btnSubmit" class="btn btn-login">Masuk Sekarang</button>
         </form>
 
         <div class="footer-text">
@@ -168,13 +168,19 @@
                 e.preventDefault();
                 
                 const alertBox = $('#loginAlert');
+                const submitBtn = $('#btnSubmit');
+                
                 alertBox.fadeOut().removeClass('alert-danger alert-success');
+                submitBtn.prop('disabled', true).text('Memverifikasi...');
 
                 const username = $('#username').val();
                 const password = $('#password').val();
 
+                // FIKS ORIGIN DINAMIS: Menyertakan port asal browser secara dinamis agar otomatis menembak ke port 3005
+                const LOGIN_API_URL = `${window.location.origin}/api/auth/login`;
+
                 try {
-                    const response = await fetch('/api/auth/login', {
+                    const response = await fetch(LOGIN_API_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ username, password })
@@ -183,19 +189,22 @@
                     const result = await response.json();
 
                     if (response.ok) {
-                        // AMAN: Simpan kunci session data agar lolos dari validasi keamanan dashboard.html
                         localStorage.setItem('isLoggedIn', 'true');
                         localStorage.setItem('userRole', result.user?.role || 'ADMIN');
+                        localStorage.setItem('username', result.user?.username || 'Admin');
 
-                        alertBox.addClass('alert-success').text('Login berhasil! Mengalihkan...').fadeIn();
+                        alertBox.removeClass('alert-danger').addClass('alert-success').text('Login berhasil! Mengalihkan...').fadeIn();
                         setTimeout(() => {
                             window.location.href = 'dashboard.html';
                         }, 1000);
                     } else {
-                        alertBox.addClass('alert-danger').text(result.message || 'Username atau password salah!').fadeIn();
+                        alertBox.removeClass('alert-success').addClass('alert-danger').text(result.message || 'Username atau password salah!').fadeIn();
+                        submitBtn.prop('disabled', false).text('Masuk Sekarang');
                     }
                 } catch (error) {
-                    alertBox.addClass('alert-danger').text('Gagal terhubung ke server backend Next.js!').fadeIn();
+                    console.error("Detail Eror Fetch Login:", error);
+                    alertBox.removeClass('alert-success').addClass('alert-danger').text('Gagal terhubung ke server backend Next.js! Pastikan npx next dev -p 3005 Anda aktif.').fadeIn();
+                    submitBtn.prop('disabled', false).text('Masuk Sekarang');
                 }
             });
         });
